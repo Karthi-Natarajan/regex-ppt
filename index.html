@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex PPT</title>
+<meta name="description" content="Make a presentation in your browser and save it as a real .pptx file. Free, with no account.">
+<link rel="stylesheet" href="edit.css">
+</head>
+<body>
+<header id="bar">
+  <div class="line">
+    <h1>Regex PPT</h1>
+    <input id="title" aria-label="Presentation name" value="My presentation" maxlength="120" spellcheck="false">
+    <span id="state" role="status"></span>
+    <div class="set">
+      <button id="new" type="button">New</button>
+      <button id="open" type="button">Open</button>
+      <button id="more" type="button" aria-haspopup="true">More</button>
+      <button id="save" type="button" class="strong">Save</button>
+      <button id="play" type="button" class="strong play">Play</button>
+    </div>
+  </div>
+  <div class="line tools">
+    <div class="set">
+      <button id="undo" type="button">Undo</button>
+      <button id="redo" type="button">Redo</button>
+    </div>
+    <div class="set" role="group" aria-label="Insert">
+      <button id="addText" type="button">Text</button>
+      <button id="addShape" type="button" aria-haspopup="true">Shape</button>
+      <button id="addLine" type="button" aria-haspopup="true">Line</button>
+      <button id="addPicture" type="button">Picture</button>
+      <button id="addTable" type="button" aria-haspopup="true">Table</button>
+      <button id="addChart" type="button" aria-haspopup="true">Chart</button>
+    </div>
+    <div class="set"><button id="theme" type="button" aria-haspopup="true">Theme</button></div>
+  </div>
+</header>
+<main>
+  <nav id="list" aria-label="Slides">
+    <button id="addSlide" type="button" aria-haspopup="true">Add slide</button>
+    <ol id="minis"></ol>
+  </nav>
+  <section id="work" aria-label="Slide">
+    <div id="desk"><div id="paper"><div id="canvas"></div><div id="over"></div></div></div>
+    <label id="noteBox">Speaker notes <textarea id="notes" rows="2" placeholder="Only you see these"></textarea></label>
+  </section>
+  <aside id="side" aria-label="Settings"></aside>
+</main>
+<div id="pop" hidden></div>
+<input id="fileDeck" type="file" accept=".pptx,.pptm,.ppsx,.potx" hidden>
+<input id="filePicture" type="file" accept="image/*" multiple hidden>
+<dialog id="ask" aria-labelledby="askText"><p id="askText"></p><div class="set"><button id="askNo" type="button">Cancel</button><button id="askYes" type="button" class="strong"></button></div></dialog>
+<dialog id="data" aria-labelledby="dataName">
+  <h2 id="dataName">Chart numbers</h2>
+  <p>Series names go across the top. You can paste cells copied from Excel.</p>
+  <div id="sheet"></div>
+  <div class="set"><button id="dataRow" type="button">Add row</button><button id="dataCol" type="button">Add series</button><button id="dataDone" type="button" class="strong">Done</button></div>
+</dialog>
+<dialog id="show" aria-label="Slideshow"><div id="stage" tabindex="-1" autofocus></div>
+  <div class="controls"><button id="prev" type="button">Back</button><span id="count"></span><button id="next" type="button">Next</button><button id="stop" type="button">Close</button></div>
+</dialog>
+<div id="print" aria-hidden="true"></div>
+<script src="read.js"></script>
+<script src="chart.js"></script>
+<script src="paint.js"></script>
+<script src="model.js"></script>
+<script src="write.js"></script>
+<script src="import.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look inside a file - Regex PPT</title>
+<meta name="claude:search" content="A viewer that opens a PowerPoint .pptx file in the browser and shows what is inside. It draws the slides with their colours, plays them as a slideshow, lists pictures and files, checks for problems, and compares two versions. Files stay on the viewer's device. Also known as a PPTX viewer or PPT inspector.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1><a href="index.html">Regex PPT</a></h1>
+  <button id="another" type="button" hidden>Open another file</button>
+</header>
+
+<main>
+  <section id="start">
+    <p class="lead">See what is inside a .pptx file.</p>
+    <label id="drop" for="file">
+      <strong>Drop a .pptx here</strong>
+      <span>or click to choose one. It stays on your computer.</span>
+      <input id="file" type="file" accept=".pptx,.pptm,.ppsx,.ppsm,.potx,.potm">
+    </label>
+    <p class="try">No file nearby? <button id="sample" type="button">Try a sample</button></p>
+  </section>
+
+  <p id="status" role="status"></p>
+
+  <section id="result" hidden>
+    <div class="summary">
+      <h2 id="name"></h2>
+      <p id="facts"></p>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" data-tab="slides" aria-pressed="true">Slides</button>
+        <button type="button" data-tab="pictures" aria-pressed="false">Pictures</button>
+        <button type="button" data-tab="files" aria-pressed="false">Files</button>
+        <button type="button" data-tab="check" aria-pressed="false">Check</button>
+        <button type="button" data-tab="compare" aria-pressed="false">Compare</button>
+      </div>
+      <input id="search" type="search" placeholder="Search slide text" aria-label="Search">
+      <button id="play" type="button">Play</button>
+      <button id="look" type="button" aria-pressed="false">X-ray</button>
+      <button id="copy" type="button">Copy text</button>
+      <button id="text" type="button">Save text</button>
+      <button id="zip" type="button" hidden>Download all</button>
+    </div>
+    <p id="empty" hidden></p>
+    <div id="slides"></div>
+    <div id="pictures" hidden></div>
+    <div id="files" hidden></div>
+    <div id="check" hidden></div>
+    <div id="compare" hidden>
+      <p>Choose a second version of this presentation to see which slides changed. It checks text, notes, pictures, order and hidden slides.</p>
+      <button id="second" type="button">Choose second file</button>
+      <input id="file2" type="file" accept=".pptx,.pptm,.ppsx,.ppsm,.potx,.potm" hidden>
+      <p id="cstatus" role="status"></p>
+      <div id="changes"></div>
+    </div>
+  </section>
+</main>
+<dialog id="viewer" aria-labelledby="vname">
+  <div class="vtop"><h2 id="vname"></h2><button id="vclose" type="button">Close</button></div>
+  <div id="vbody"></div>
+</dialog>
+<dialog id="show" aria-label="Slideshow">
+  <div id="stage"></div>
+  <div class="controls">
+    <button id="prev" type="button">Back</button>
+    <span id="count" role="status"></span>
+    <button id="next" type="button">Next</button>
+    <button id="stop" type="button">Close</button>
+  </div>
+</dialog>
+<script src="read.js"></script>
+<script src="sample.js"></script>
+<script src="chart.js"></script>
+<script src="paint.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
